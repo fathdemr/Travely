@@ -30,3 +30,12 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+
+
+/.idea
+
+config.yaml
+
+# pem file
+private.pem
+public.pem
