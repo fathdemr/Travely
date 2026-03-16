@@ -1,0 +1,921 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "contact": {}
+    },
+    "paths": {
+        "/api/my_route_plannings": {
+            "get": {
+                "description": "Bu endpoint, giriş yapan kullanıcı için kayıtlı olan rota planlarını HTTP GET isteğiyle döner",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "RoutePlanning"
+                ],
+                "summary": "Kullanıcıya ait rota planlarını getirir",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/models.BaseServiceResponse"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/definitions/models.RoutePlanningHeader"
+                                            }
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/models.BaseServiceResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/route_planning": {
+            "put": {
+                "description": "Bu endpoint, mevcut rota planlaması üzerinde güncelleme yapılmasını sağlar",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "RoutePlanning"
+                ],
+                "summary": "Rota planlamasını günceller",
+                "parameters": [
+                    {
+                        "description": "Rota Planlama Verileri",
+                        "name": "form",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/models.RoutePlanningHeader"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/models.BaseServiceResponse"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/models.RoutePlanningHeader"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/models.BaseServiceResponse"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "description": "Rota oluşturur",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "RoutePlanning"
+                ],
+                "summary": "Rota oluşturur",
+                "parameters": [
+                    {
+                        "description": "Rota Request",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/models.RoutePlanningHeader"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/models.BaseServiceResponse"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/models.RoutePlanningHeader"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    "400": {
+                        "description": "Geçersiz istek",
+                        "schema": {
+                            "$ref": "#/definitions/models.BaseServiceResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Sunucu hatası",
+                        "schema": {
+                            "$ref": "#/definitions/models.BaseServiceResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/route_planning/{id}": {
+            "get": {
+                "description": "Bu endpoint, belirtilen ID ile ilgili rota planlama verilerini döner",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "RoutePlanning"
+                ],
+                "summary": "Belirtilen ID'ye sahip rota planlama bilgisini getirir",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Route Planning ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/definitions/models.BaseServiceResponse"
+                                },
+                                {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/definitions/models.RoutePlanningHeader"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/models.BaseServiceResponse"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "description": "Bu endpoint, belirtilen ID'ye göre bir rota planlamasını silmek için kullanılır",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "RoutePlanning"
+                ],
+                "summary": "Rota planlamasını ID ile siler",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "Route Planning ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/models.BaseServiceResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/models.BaseServiceResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/cache/{key}": {
+            "get": {
+                "description": "Belirtilen anahtar ile Redis'ten veri çeker",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Cache"
+                ],
+                "summary": "Anahtar bazlı veri getirme",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Anahtar",
+                        "name": "key",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {}
+                    }
+                }
+            }
+        },
+        "/exapi/profile/login": {
+            "post": {
+                "description": "Profile Login",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Profile"
+                ],
+                "summary": "Profile Login",
+                "parameters": [
+                    {
+                        "description": "Login Request",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/TravelyService.LoginRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/TravelyService.LoginResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "error,Invalid request",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "/exapi/profile/register": {
+            "post": {
+                "description": "Yeni profil oluşturur.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "profile"
+                ],
+                "summary": "Yeni Profil Oluştur",
+                "parameters": [
+                    {
+                        "description": "Profil Bilgileri gönderilir",
+                        "name": "profile",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/models.Profile"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/models.Profile"
+                        }
+                    },
+                    "400": {
+                        "description": "[user is already registered], [invalid phone no]",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "TravelyService.LoginRequest": {
+            "type": "object",
+            "properties": {
+                "password": {
+                    "type": "string"
+                },
+                "user_name": {
+                    "type": "string"
+                }
+            }
+        },
+        "TravelyService.LoginResponse": {
+            "type": "object",
+            "properties": {
+                "change_password": {
+                    "type": "boolean"
+                },
+                "profile": {
+                    "$ref": "#/definitions/models.Profile"
+                },
+                "token": {
+                    "type": "string"
+                }
+            }
+        },
+        "models.AccommodationType": {
+            "type": "string",
+            "enum": [
+                "hotel",
+                "hostel",
+                "airbnb",
+                "camping",
+                "friend",
+                "other"
+            ],
+            "x-enum-varnames": [
+                "AccommodationHotel",
+                "AccommodationHostel",
+                "AccommodationAirbnb",
+                "AccommodationCamping",
+                "AccommodationFriend",
+                "AccommodationOther"
+            ]
+        },
+        "models.Activity": {
+            "type": "object",
+            "properties": {
+                "booking_url": {
+                    "type": "string"
+                },
+                "category": {
+                    "$ref": "#/definitions/models.ActivityCategory"
+                },
+                "created_at": {
+                    "description": "Oluşturulma Tarihi",
+                    "type": "string"
+                },
+                "created_by": {
+                    "description": "Oluşturan Kullanıcı ID'si",
+                    "type": "string"
+                },
+                "created_by_name": {
+                    "description": "Oluşturan Kullanıcı Adı",
+                    "type": "string"
+                },
+                "created_ip_address": {
+                    "description": "Oluşturan kullanıcının ip adresi",
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "duration_min": {
+                    "type": "integer"
+                },
+                "external_id": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "notes": {
+                    "type": "string"
+                },
+                "price_amount": {
+                    "type": "integer"
+                },
+                "price_currency": {
+                    "type": "string"
+                },
+                "starts_at": {
+                    "type": "string"
+                },
+                "stop_id": {
+                    "type": "integer"
+                },
+                "title": {
+                    "type": "string"
+                },
+                "updated_at": {
+                    "description": "Güncellenme Tarihi",
+                    "type": "string"
+                },
+                "updated_by": {
+                    "description": "Güncelleyen Kullanıcı ID'si",
+                    "type": "string"
+                },
+                "updated_by_name": {
+                    "description": "Güncelleyen Kullanıcı Adı",
+                    "type": "string"
+                },
+                "updated_ip_address": {
+                    "description": "Güncelleyen kullanıcının ip adresi",
+                    "type": "string"
+                }
+            }
+        },
+        "models.ActivityCategory": {
+            "type": "string",
+            "enum": [
+                "museum",
+                "theatre",
+                "concert",
+                "church",
+                "restaurant",
+                "tour",
+                "outdoor",
+                "shopping",
+                "nightlife",
+                "other"
+            ],
+            "x-enum-varnames": [
+                "CategoryMuseum",
+                "CategoryTheatre",
+                "CategoryConcert",
+                "CategoryChurch",
+                "CategoryRestaurant",
+                "CategoryTour",
+                "CategoryOutdoor",
+                "CategoryShopping",
+                "CategoryNightlife",
+                "CategoryOther"
+            ]
+        },
+        "models.BaseServiceResponse": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "description": "a string representing the status code of the response",
+                    "type": "string"
+                },
+                "data": {
+                    "description": "an optional field containing any additional generic data related to the response"
+                },
+                "message": {
+                    "description": "a string containing a message about the operation",
+                    "type": "string"
+                },
+                "success": {
+                    "description": "a boolean indicating if the operation was successful",
+                    "type": "boolean"
+                }
+            }
+        },
+        "models.Profile": {
+            "type": "object",
+            "properties": {
+                "city": {
+                    "description": "Şehir",
+                    "type": "string",
+                    "example": "İstanbul"
+                },
+                "country": {
+                    "description": "İlçe",
+                    "type": "string",
+                    "example": "Kadıköy"
+                },
+                "created_at": {
+                    "description": "Oluşturulma Tarihi",
+                    "type": "string"
+                },
+                "created_by": {
+                    "description": "Oluşturan Kullanıcı ID'si",
+                    "type": "string"
+                },
+                "created_by_name": {
+                    "description": "Oluşturan Kullanıcı Adı",
+                    "type": "string"
+                },
+                "created_ip_address": {
+                    "description": "Oluşturan kullanıcının ip adresi",
+                    "type": "string"
+                },
+                "date_of_birth": {
+                    "description": "Doğum Tarihi",
+                    "type": "string",
+                    "example": "1975-02-03T00:00:00Z"
+                },
+                "email": {
+                    "description": "E-Posta",
+                    "type": "string",
+                    "example": "fath.demmr@gmail.com"
+                },
+                "first_name": {
+                    "description": "Adı",
+                    "type": "string"
+                },
+                "full_name": {
+                    "description": "Tam isim",
+                    "type": "string"
+                },
+                "gender": {
+                    "description": "Cinsiyet alphanumcodes type = gender",
+                    "type": "string",
+                    "example": "male,female,not_specify"
+                },
+                "id": {
+                    "description": "ID",
+                    "type": "string"
+                },
+                "is_email_verified": {
+                    "description": "E-Posta doğrulandı mı?",
+                    "type": "boolean",
+                    "example": true
+                },
+                "last_latitude": {
+                    "description": "Son görüldüğü Enlem.",
+                    "type": "number"
+                },
+                "last_login_time": {
+                    "description": "Son giriş yaptığı zaman",
+                    "type": "string"
+                },
+                "last_longitude": {
+                    "description": "Son görüldüğü Boylam.",
+                    "type": "number"
+                },
+                "last_name": {
+                    "description": "Soyadı",
+                    "type": "string"
+                },
+                "last_online_time": {
+                    "description": "Son Çevrimiçi Zaman",
+                    "type": "string",
+                    "example": "Bu alanı göndermeyin"
+                },
+                "locale": {
+                    "description": "bos olmasi turkce anlamina gelir. \"en\" ingilizce, \"tr\" turkce anlamina gelmektedir.",
+                    "type": "string",
+                    "example": "tr"
+                },
+                "member_type": {
+                    "description": "Üye Tipi 1: Deneme, 2: Aylık, 3:Yıllık",
+                    "type": "integer",
+                    "example": 1
+                },
+                "member_type_name": {
+                    "description": "Üye Tipi Adı",
+                    "type": "string",
+                    "example": "Deneme, Aylık, Yıllık"
+                },
+                "password": {
+                    "description": "Şifre",
+                    "type": "string"
+                },
+                "phone": {
+                    "description": "Telefon",
+                    "type": "string",
+                    "example": "05325401194"
+                },
+                "profile_pic_url": {
+                    "description": "Profil Resmi URL",
+                    "type": "string"
+                },
+                "register_date": {
+                    "description": "Kayıt Tarihi",
+                    "type": "string"
+                },
+                "status": {
+                    "description": "Durum",
+                    "type": "string",
+                    "example": "none,pending,approved,unauthorized"
+                },
+                "updated_at": {
+                    "description": "Güncellenme Tarihi",
+                    "type": "string"
+                },
+                "updated_by": {
+                    "description": "Güncelleyen Kullanıcı ID'si",
+                    "type": "string"
+                },
+                "updated_by_name": {
+                    "description": "Güncelleyen Kullanıcı Adı",
+                    "type": "string"
+                },
+                "updated_ip_address": {
+                    "description": "Güncelleyen kullanıcının ip adresi",
+                    "type": "string"
+                },
+                "user_name;uniqueIndex": {
+                    "description": "Kullanıcı Adı. Sisteme girişte bu kullanılabilir?",
+                    "type": "string"
+                }
+            }
+        },
+        "models.RoutePlanningHeader": {
+            "type": "object",
+            "properties": {
+                "created_at": {
+                    "description": "Oluşturulma Tarihi",
+                    "type": "string"
+                },
+                "created_by": {
+                    "description": "Oluşturan Kullanıcı ID'si",
+                    "type": "string"
+                },
+                "created_by_name": {
+                    "description": "Oluşturan Kullanıcı Adı",
+                    "type": "string"
+                },
+                "created_ip_address": {
+                    "description": "Oluşturan kullanıcının ip adresi",
+                    "type": "string"
+                },
+                "description": {
+                    "description": "Rota Açıklaması",
+                    "type": "string"
+                },
+                "end_date": {
+                    "description": "Bitiş Zamanı",
+                    "type": "string"
+                },
+                "fork_count": {
+                    "description": "Fork Sayısı",
+                    "type": "integer"
+                },
+                "forked_from_id": {
+                    "description": "Fork Edilen Rota id'si",
+                    "type": "integer"
+                },
+                "id": {
+                    "description": "ID",
+                    "type": "integer"
+                },
+                "is_template": {
+                    "description": "Template mi?",
+                    "type": "boolean"
+                },
+                "profile_id": {
+                    "description": "Rotayı Yapan Kullanıcı ID",
+                    "type": "string"
+                },
+                "route_planing_lines": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.RoutePlanningLines"
+                    }
+                },
+                "save_count": {
+                    "description": "Kaydetme Sayısı",
+                    "type": "integer"
+                },
+                "start_date": {
+                    "description": "Başlangıç Zamanı",
+                    "type": "string"
+                },
+                "template_source_id": {
+                    "type": "integer"
+                },
+                "title": {
+                    "description": "Rota Başlığı",
+                    "type": "string"
+                },
+                "updated_at": {
+                    "description": "Güncellenme Tarihi",
+                    "type": "string"
+                },
+                "updated_by": {
+                    "description": "Güncelleyen Kullanıcı ID'si",
+                    "type": "string"
+                },
+                "updated_by_name": {
+                    "description": "Güncelleyen Kullanıcı Adı",
+                    "type": "string"
+                },
+                "updated_ip_address": {
+                    "description": "Güncelleyen kullanıcının ip adresi",
+                    "type": "string"
+                },
+                "view_count": {
+                    "description": "Görüntülenme Sayısı",
+                    "type": "integer"
+                },
+                "visibility": {
+                    "description": "Rota Görünürlüğü",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/models.Visibility"
+                        }
+                    ]
+                }
+            }
+        },
+        "models.RoutePlanningLines": {
+            "type": "object",
+            "properties": {
+                "activities": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.Activity"
+                    }
+                },
+                "arrival_date": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "description": "Oluşturulma Tarihi",
+                    "type": "string"
+                },
+                "created_by": {
+                    "description": "Oluşturan Kullanıcı ID'si",
+                    "type": "string"
+                },
+                "created_by_name": {
+                    "description": "Oluşturan Kullanıcı Adı",
+                    "type": "string"
+                },
+                "created_ip_address": {
+                    "description": "Oluşturan kullanıcının ip adresi",
+                    "type": "string"
+                },
+                "departure_date": {
+                    "type": "string"
+                },
+                "id": {
+                    "description": "stop id",
+                    "type": "integer"
+                },
+                "notes": {
+                    "type": "string"
+                },
+                "position": {
+                    "type": "integer"
+                },
+                "route_planning_header_id": {
+                    "type": "integer"
+                },
+                "stays": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.Stay"
+                    }
+                },
+                "updated_at": {
+                    "description": "Güncellenme Tarihi",
+                    "type": "string"
+                },
+                "updated_by": {
+                    "description": "Güncelleyen Kullanıcı ID'si",
+                    "type": "string"
+                },
+                "updated_by_name": {
+                    "description": "Güncelleyen Kullanıcı Adı",
+                    "type": "string"
+                },
+                "updated_ip_address": {
+                    "description": "Güncelleyen kullanıcının ip adresi",
+                    "type": "string"
+                }
+            }
+        },
+        "models.Stay": {
+            "type": "object",
+            "properties": {
+                "accommodation_type": {
+                    "$ref": "#/definitions/models.AccommodationType"
+                },
+                "booking_url": {
+                    "type": "string"
+                },
+                "check_in_at": {
+                    "type": "string"
+                },
+                "check_out_at": {
+                    "type": "string"
+                },
+                "confirmation_code": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "description": "Oluşturulma Tarihi",
+                    "type": "string"
+                },
+                "created_by": {
+                    "description": "Oluşturan Kullanıcı ID'si",
+                    "type": "string"
+                },
+                "created_by_name": {
+                    "description": "Oluşturan Kullanıcı Adı",
+                    "type": "string"
+                },
+                "created_ip_address": {
+                    "description": "Oluşturan kullanıcının ip adresi",
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "notes": {
+                    "type": "string"
+                },
+                "price_currency": {
+                    "type": "string"
+                },
+                "price_per_night_amount": {
+                    "type": "integer"
+                },
+                "price_total_amount": {
+                    "type": "integer"
+                },
+                "property_name": {
+                    "type": "string"
+                },
+                "stop_id": {
+                    "type": "integer"
+                },
+                "updated_at": {
+                    "description": "Güncellenme Tarihi",
+                    "type": "string"
+                },
+                "updated_by": {
+                    "description": "Güncelleyen Kullanıcı ID'si",
+                    "type": "string"
+                },
+                "updated_by_name": {
+                    "description": "Güncelleyen Kullanıcı Adı",
+                    "type": "string"
+                },
+                "updated_ip_address": {
+                    "description": "Güncelleyen kullanıcının ip adresi",
+                    "type": "string"
+                }
+            }
+        },
+        "models.Visibility": {
+            "type": "string",
+            "enum": [
+                "private",
+                "unlisted",
+                "public"
+            ],
+            "x-enum-varnames": [
+                "VisibilityPrivate",
+                "VisibilityUnlisted",
+                "VisibilityPublic"
+            ]
+        }
+    }
+}

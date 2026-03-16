@@ -18,7 +18,26 @@ func GetJWTTokenFromContext(c *gin.Context) (string, *jwt.Token, error) {
 		return "", nil, nil
 	}
 	token, err := jwt.Parse(tokenStr, func(token *jwt.Token) (any, error) {
-		return []byte(config.Params.GetString("my_secret_key")), nil
+		return []byte(config.Params.GetString("crypto.my_secret_key")), nil
+	})
+	return tokenStr, token, err
+}
+
+func GetJWTTokenFromContextRsaFormat(c *gin.Context) (string, *jwt.Token, error) {
+	tokenStr := c.Request.Header.Get("Authorization")
+	tokenStr = strings.Replace(tokenStr, "Bearer ", "", 10)
+	tokenStr = strings.Replace(tokenStr, "bearer ", "", 10)
+	if tokenStr == "" {
+		return "", nil, nil
+	}
+
+	publicKey, err := jwt.ParseRSAPublicKeyFromPEM([]byte(config.Params.GetString("crypto.rsa_public_key")))
+	if err != nil {
+		return "", nil, nil
+	}
+
+	token, err := jwt.Parse(tokenStr, func(token *jwt.Token) (any, error) {
+		return publicKey, nil
 	})
 	return tokenStr, token, err
 }

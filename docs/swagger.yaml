@@ -1,0 +1,640 @@
+definitions:
+  TravelyService.LoginRequest:
+    properties:
+      password:
+        type: string
+      user_name:
+        type: string
+    type: object
+  TravelyService.LoginResponse:
+    properties:
+      change_password:
+        type: boolean
+      profile:
+        $ref: '#/definitions/models.Profile'
+      token:
+        type: string
+    type: object
+  models.AccommodationType:
+    enum:
+    - hotel
+    - hostel
+    - airbnb
+    - camping
+    - friend
+    - other
+    type: string
+    x-enum-varnames:
+    - AccommodationHotel
+    - AccommodationHostel
+    - AccommodationAirbnb
+    - AccommodationCamping
+    - AccommodationFriend
+    - AccommodationOther
+  models.Activity:
+    properties:
+      booking_url:
+        type: string
+      category:
+        $ref: '#/definitions/models.ActivityCategory'
+      created_at:
+        description: Oluşturulma Tarihi
+        type: string
+      created_by:
+        description: Oluşturan Kullanıcı ID'si
+        type: string
+      created_by_name:
+        description: Oluşturan Kullanıcı Adı
+        type: string
+      created_ip_address:
+        description: Oluşturan kullanıcının ip adresi
+        type: string
+      description:
+        type: string
+      duration_min:
+        type: integer
+      external_id:
+        type: string
+      id:
+        type: integer
+      notes:
+        type: string
+      price_amount:
+        type: integer
+      price_currency:
+        type: string
+      starts_at:
+        type: string
+      stop_id:
+        type: integer
+      title:
+        type: string
+      updated_at:
+        description: Güncellenme Tarihi
+        type: string
+      updated_by:
+        description: Güncelleyen Kullanıcı ID'si
+        type: string
+      updated_by_name:
+        description: Güncelleyen Kullanıcı Adı
+        type: string
+      updated_ip_address:
+        description: Güncelleyen kullanıcının ip adresi
+        type: string
+    type: object
+  models.ActivityCategory:
+    enum:
+    - museum
+    - theatre
+    - concert
+    - church
+    - restaurant
+    - tour
+    - outdoor
+    - shopping
+    - nightlife
+    - other
+    type: string
+    x-enum-varnames:
+    - CategoryMuseum
+    - CategoryTheatre
+    - CategoryConcert
+    - CategoryChurch
+    - CategoryRestaurant
+    - CategoryTour
+    - CategoryOutdoor
+    - CategoryShopping
+    - CategoryNightlife
+    - CategoryOther
+  models.BaseServiceResponse:
+    properties:
+      code:
+        description: a string representing the status code of the response
+        type: string
+      data:
+        description: an optional field containing any additional generic data related
+          to the response
+      message:
+        description: a string containing a message about the operation
+        type: string
+      success:
+        description: a boolean indicating if the operation was successful
+        type: boolean
+    type: object
+  models.Profile:
+    properties:
+      city:
+        description: Şehir
+        example: İstanbul
+        type: string
+      country:
+        description: İlçe
+        example: Kadıköy
+        type: string
+      created_at:
+        description: Oluşturulma Tarihi
+        type: string
+      created_by:
+        description: Oluşturan Kullanıcı ID'si
+        type: string
+      created_by_name:
+        description: Oluşturan Kullanıcı Adı
+        type: string
+      created_ip_address:
+        description: Oluşturan kullanıcının ip adresi
+        type: string
+      date_of_birth:
+        description: Doğum Tarihi
+        example: "1975-02-03T00:00:00Z"
+        type: string
+      email:
+        description: E-Posta
+        example: fath.demmr@gmail.com
+        type: string
+      first_name:
+        description: Adı
+        type: string
+      full_name:
+        description: Tam isim
+        type: string
+      gender:
+        description: Cinsiyet alphanumcodes type = gender
+        example: male,female,not_specify
+        type: string
+      id:
+        description: ID
+        type: string
+      is_email_verified:
+        description: E-Posta doğrulandı mı?
+        example: true
+        type: boolean
+      last_latitude:
+        description: Son görüldüğü Enlem.
+        type: number
+      last_login_time:
+        description: Son giriş yaptığı zaman
+        type: string
+      last_longitude:
+        description: Son görüldüğü Boylam.
+        type: number
+      last_name:
+        description: Soyadı
+        type: string
+      last_online_time:
+        description: Son Çevrimiçi Zaman
+        example: Bu alanı göndermeyin
+        type: string
+      locale:
+        description: bos olmasi turkce anlamina gelir. "en" ingilizce, "tr" turkce
+          anlamina gelmektedir.
+        example: tr
+        type: string
+      member_type:
+        description: 'Üye Tipi 1: Deneme, 2: Aylık, 3:Yıllık'
+        example: 1
+        type: integer
+      member_type_name:
+        description: Üye Tipi Adı
+        example: Deneme, Aylık, Yıllık
+        type: string
+      password:
+        description: Şifre
+        type: string
+      phone:
+        description: Telefon
+        example: "05325401194"
+        type: string
+      profile_pic_url:
+        description: Profil Resmi URL
+        type: string
+      register_date:
+        description: Kayıt Tarihi
+        type: string
+      status:
+        description: Durum
+        example: none,pending,approved,unauthorized
+        type: string
+      updated_at:
+        description: Güncellenme Tarihi
+        type: string
+      updated_by:
+        description: Güncelleyen Kullanıcı ID'si
+        type: string
+      updated_by_name:
+        description: Güncelleyen Kullanıcı Adı
+        type: string
+      updated_ip_address:
+        description: Güncelleyen kullanıcının ip adresi
+        type: string
+      user_name;uniqueIndex:
+        description: Kullanıcı Adı. Sisteme girişte bu kullanılabilir?
+        type: string
+    type: object
+  models.RoutePlanningHeader:
+    properties:
+      created_at:
+        description: Oluşturulma Tarihi
+        type: string
+      created_by:
+        description: Oluşturan Kullanıcı ID'si
+        type: string
+      created_by_name:
+        description: Oluşturan Kullanıcı Adı
+        type: string
+      created_ip_address:
+        description: Oluşturan kullanıcının ip adresi
+        type: string
+      description:
+        description: Rota Açıklaması
+        type: string
+      end_date:
+        description: Bitiş Zamanı
+        type: string
+      fork_count:
+        description: Fork Sayısı
+        type: integer
+      forked_from_id:
+        description: Fork Edilen Rota id'si
+        type: integer
+      id:
+        description: ID
+        type: integer
+      is_template:
+        description: Template mi?
+        type: boolean
+      profile_id:
+        description: Rotayı Yapan Kullanıcı ID
+        type: string
+      route_planing_lines:
+        items:
+          $ref: '#/definitions/models.RoutePlanningLines'
+        type: array
+      save_count:
+        description: Kaydetme Sayısı
+        type: integer
+      start_date:
+        description: Başlangıç Zamanı
+        type: string
+      template_source_id:
+        type: integer
+      title:
+        description: Rota Başlığı
+        type: string
+      updated_at:
+        description: Güncellenme Tarihi
+        type: string
+      updated_by:
+        description: Güncelleyen Kullanıcı ID'si
+        type: string
+      updated_by_name:
+        description: Güncelleyen Kullanıcı Adı
+        type: string
+      updated_ip_address:
+        description: Güncelleyen kullanıcının ip adresi
+        type: string
+      view_count:
+        description: Görüntülenme Sayısı
+        type: integer
+      visibility:
+        allOf:
+        - $ref: '#/definitions/models.Visibility'
+        description: Rota Görünürlüğü
+    type: object
+  models.RoutePlanningLines:
+    properties:
+      activities:
+        items:
+          $ref: '#/definitions/models.Activity'
+        type: array
+      arrival_date:
+        type: string
+      created_at:
+        description: Oluşturulma Tarihi
+        type: string
+      created_by:
+        description: Oluşturan Kullanıcı ID'si
+        type: string
+      created_by_name:
+        description: Oluşturan Kullanıcı Adı
+        type: string
+      created_ip_address:
+        description: Oluşturan kullanıcının ip adresi
+        type: string
+      departure_date:
+        type: string
+      id:
+        description: stop id
+        type: integer
+      notes:
+        type: string
+      position:
+        type: integer
+      route_planning_header_id:
+        type: integer
+      stays:
+        items:
+          $ref: '#/definitions/models.Stay'
+        type: array
+      updated_at:
+        description: Güncellenme Tarihi
+        type: string
+      updated_by:
+        description: Güncelleyen Kullanıcı ID'si
+        type: string
+      updated_by_name:
+        description: Güncelleyen Kullanıcı Adı
+        type: string
+      updated_ip_address:
+        description: Güncelleyen kullanıcının ip adresi
+        type: string
+    type: object
+  models.Stay:
+    properties:
+      accommodation_type:
+        $ref: '#/definitions/models.AccommodationType'
+      booking_url:
+        type: string
+      check_in_at:
+        type: string
+      check_out_at:
+        type: string
+      confirmation_code:
+        type: string
+      created_at:
+        description: Oluşturulma Tarihi
+        type: string
+      created_by:
+        description: Oluşturan Kullanıcı ID'si
+        type: string
+      created_by_name:
+        description: Oluşturan Kullanıcı Adı
+        type: string
+      created_ip_address:
+        description: Oluşturan kullanıcının ip adresi
+        type: string
+      id:
+        type: integer
+      notes:
+        type: string
+      price_currency:
+        type: string
+      price_per_night_amount:
+        type: integer
+      price_total_amount:
+        type: integer
+      property_name:
+        type: string
+      stop_id:
+        type: integer
+      updated_at:
+        description: Güncellenme Tarihi
+        type: string
+      updated_by:
+        description: Güncelleyen Kullanıcı ID'si
+        type: string
+      updated_by_name:
+        description: Güncelleyen Kullanıcı Adı
+        type: string
+      updated_ip_address:
+        description: Güncelleyen kullanıcının ip adresi
+        type: string
+    type: object
+  models.Visibility:
+    enum:
+    - private
+    - unlisted
+    - public
+    type: string
+    x-enum-varnames:
+    - VisibilityPrivate
+    - VisibilityUnlisted
+    - VisibilityPublic
+info:
+  contact: {}
+paths:
+  /api/my_route_plannings:
+    get:
+      consumes:
+      - application/json
+      description: Bu endpoint, giriş yapan kullanıcı için kayıtlı olan rota planlarını
+        HTTP GET isteğiyle döner
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/models.BaseServiceResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.RoutePlanningHeader'
+                  type: array
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/models.BaseServiceResponse'
+      summary: Kullanıcıya ait rota planlarını getirir
+      tags:
+      - RoutePlanning
+  /api/route_planning:
+    post:
+      consumes:
+      - application/json
+      description: Rota oluşturur
+      parameters:
+      - description: Rota Request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.RoutePlanningHeader'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/models.BaseServiceResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.RoutePlanningHeader'
+              type: object
+        "400":
+          description: Geçersiz istek
+          schema:
+            $ref: '#/definitions/models.BaseServiceResponse'
+        "500":
+          description: Sunucu hatası
+          schema:
+            $ref: '#/definitions/models.BaseServiceResponse'
+      summary: Rota oluşturur
+      tags:
+      - RoutePlanning
+    put:
+      consumes:
+      - application/json
+      description: Bu endpoint, mevcut rota planlaması üzerinde güncelleme yapılmasını
+        sağlar
+      parameters:
+      - description: Rota Planlama Verileri
+        in: body
+        name: form
+        required: true
+        schema:
+          $ref: '#/definitions/models.RoutePlanningHeader'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/models.BaseServiceResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.RoutePlanningHeader'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/models.BaseServiceResponse'
+      summary: Rota planlamasını günceller
+      tags:
+      - RoutePlanning
+  /api/route_planning/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Bu endpoint, belirtilen ID'ye göre bir rota planlamasını silmek
+        için kullanılır
+      parameters:
+      - description: Route Planning ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.BaseServiceResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/models.BaseServiceResponse'
+      summary: Rota planlamasını ID ile siler
+      tags:
+      - RoutePlanning
+    get:
+      consumes:
+      - application/json
+      description: Bu endpoint, belirtilen ID ile ilgili rota planlama verilerini
+        döner
+      parameters:
+      - description: Route Planning ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/models.BaseServiceResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.RoutePlanningHeader'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/models.BaseServiceResponse'
+      summary: Belirtilen ID'ye sahip rota planlama bilgisini getirir
+      tags:
+      - RoutePlanning
+  /cache/{key}:
+    get:
+      consumes:
+      - application/json
+      description: Belirtilen anahtar ile Redis'ten veri çeker
+      parameters:
+      - description: Anahtar
+        in: path
+        name: key
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+        "400":
+          description: Bad Request
+          schema: {}
+      summary: Anahtar bazlı veri getirme
+      tags:
+      - Cache
+  /exapi/profile/login:
+    post:
+      consumes:
+      - application/json
+      description: Profile Login
+      parameters:
+      - description: Login Request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/TravelyService.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/TravelyService.LoginResponse'
+        "400":
+          description: error,Invalid request
+          schema:
+            type: string
+      summary: Profile Login
+      tags:
+      - Profile
+  /exapi/profile/register:
+    post:
+      consumes:
+      - application/json
+      description: Yeni profil oluşturur.
+      parameters:
+      - description: Profil Bilgileri gönderilir
+        in: body
+        name: profile
+        required: true
+        schema:
+          $ref: '#/definitions/models.Profile'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Profile'
+        "400":
+          description: '[user is already registered], [invalid phone no]'
+          schema:
+            type: string
+      summary: Yeni Profil Oluştur
+      tags:
+      - profile
+swagger: "2.0"

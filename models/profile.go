@@ -14,7 +14,7 @@ type Profile struct {
 	FirstName       string    `json:"first_name" gorm:"type:varchar(100)"`                                         //  Adı
 	LastName        string    `json:"last_name" gorm:"type:varchar(100)"`                                          //  Soyadı
 	FullName        string    `json:"full_name" gorm:"type:varchar(100)"`                                          //  Tam isim
-	UserName        string    `json:"user_name;uniqueIndex" gorm:"type:varchar(100)"`                              //  Kullanıcı Adı. Sisteme girişte bu kullanılabilir?
+	UserName        string    `json:"user_name" gorm:"type:varchar(100);uniqueIndex"`                              //  Kullanıcı Adı. Sisteme girişte bu kullanılabilir?
 	DateOfBirth     time.Time `json:"date_of_birth"  gorm:"type:date;" example:"1975-02-03T00:00:00Z"`             // Doğum Tarihi
 	Gender          string    `json:"gender" gorm:"type:varchar(50)" example:"male,female,not_specify"`            // Cinsiyet alphanumcodes type = gender
 	Email           string    `json:"email"  gorm:"type:varchar(100);uniqueIndex" example:"fath.demmr@gmail.com"`  // E-Posta
@@ -24,7 +24,7 @@ type Profile struct {
 	City            string    `json:"city" gorm:"type:varchar(100)" example:"İstanbul"`                            // Şehir
 	Country         string    `json:"country" gorm:"type:varchar(100)" example:"Kadıköy"`                          // İlçe
 	ProfilePicURL   string    `json:"profile_pic_url" gorm:"type:varchar(250)" `                                   // Profil Resmi URL
-	MemberType      int       `json:"member_type" gorm:"" example:"1,2,3"`                                         // Üye Tipi 1: Deneme, 2: Aylık, 3:Yıllık
+	MemberType      int       `json:"member_type" gorm:"" example:"1"`                                             // Üye Tipi 1: Deneme, 2: Aylık, 3:Yıllık
 	MemberTypeName  string    `json:"member_type_name" gorm:"type:varchar(100)" example:"Deneme, Aylık, Yıllık"`   // Üye Tipi Adı
 	ExpireDate      time.Time `json:"-" gorm:"-"`                                                                  //  Oturum süresinin son bulacağı süre
 	ClientIP        string    `json:"-" gorm:"-"`                                                                  //  Oturum açıldığı IP Adresi

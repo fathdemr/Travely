@@ -2,6 +2,7 @@ package main
 
 import (
 	"travely/config"
+	_ "travely/docs"
 	"travely/models"
 )
 
@@ -16,9 +17,11 @@ func main() {
 	if err := config.DB.AutoMigrate(
 		&models.Profile{},
 		&models.ExpiredToken{},
-		&models.Transport{},
-		&models.Route{},
-		&models.Place{},
+		&models.Stay{},
+		&models.Leg{},
+		&models.RoutePlanningHeader{},
+		&models.RoutePlanningLines{},
+		&models.Activity{},
 		&models.Relational{},
 	); err != nil {
 		panic(err)
